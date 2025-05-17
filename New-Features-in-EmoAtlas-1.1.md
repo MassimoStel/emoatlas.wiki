@@ -61,17 +61,22 @@ The layout ensures that emotional and structural distinctions are visually disce
 ### Example Usage
 
 ```python
-# Build a network from text
-fmn = emo.formamentis_network("Joy connects to peace and sadness links to fear.")
+fmn = emos.formamentis_network("Joy connects to peace. The absence of peace can link to sadness. Sadness links to fear.")
 
 # Visualize mindset stream between 'joy' and 'fear'
-emo.plot_mindset_stream(
+emos.plot_mindset_stream(
     graph=fmn,
     start_node='joy',
     end_node='fear',
-    title='Conceptual Path: Joy to Fear'
+    title='Conceptual Path: Joy to Fear',
+    custom_font=30,
+    figsize=(12, 8),
+    marginset=0.25
 )
 ```
+
+![Senza titolo](https://github.com/user-attachments/assets/9100d505-26e8-49fb-9cf5-6708f4271580)
+
 
 This example demonstrates how to create and visualize a path from a positive to a negative emotional domain. 🔄 It shows practical application in emotional trajectory analysis.
 
