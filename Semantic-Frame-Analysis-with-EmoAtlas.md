@@ -68,9 +68,12 @@ emo.draw_formamentis(
     thickness=2
 )
 ```
+![Senza titolo](https://github.com/user-attachments/assets/35f9cf30-f7cb-45a6-8284-9ec90f1e80ab)
 
 
-This network captures the syntactic and semantic relationships between all relevant words in the text. We also see that the **font size** of 'failure' is larger than other words. This is because in EmoAtlas font size is proportional to word closeness, which has been used in past works to capture concept salience, i.e. how important a given concept is for a given piece of language. Here the text is about failure and failure has higher closeness centrality/salience/larger font size.
+This network captures the syntactic and semantic relationships between all relevant words in the text. We also see that the **font size** of 'failure' is larger than other words. This is because in EmoAtlas font size is proportional to network closeness centrality, which has been used in past works to capture concept salience, i.e. how important a given concept is for a given piece of language. Here the text is about failure and 'failure' has higher closeness centrality/salience/larger font size.
+
+However, we see that failure is not linked to all other words in the network. This means we could focus our attention on the semantic frame of 'failure'.
 
 ---
 
@@ -79,26 +82,18 @@ This network captures the syntactic and semantic relationships between all relev
 To extract the semantic frame of the word **"love"**, use:
 
 ```python
-fmnt_love = emos.extract_word_from_formamentis(fmnt, 'love')
-```
-
-This will return a new forma mentis network centered on the word "love", containing only the edges and nodes directly linked to it.
-
----
-
-## 🎨 Visualizing the Semantic Frame
-
-Now you can visualize this word-centric network using:
-
-```python
-emos.draw_formamentis(
-    fmn=fmnt_love,
-    highlight='love',
+fmnt_failure = emo.extract_word_from_formamentis(fmnt, "failure")
+emo.draw_formamentis(
+    fmn=fmnt_failure,
+    highlight="failure",
     alpha_syntactic=0.4,
     alpha_hypernyms=0,
-    alpha_synonyms=0
+    alpha_synonyms=0,
+    thickness=2
 )
 ```
+
+This will return a new forma mentis network centered on the word 'failure', containing only the edges and nodes directly linked to it. This code can also visualize this word-centric network.
 
 ### Explanation of Parameters:
 
@@ -107,7 +102,21 @@ emos.draw_formamentis(
 * `alpha_hypernyms=0`: Hides hypernym links for clarity.
 * `alpha_synonyms=0`: Hides synonym links for focused analysis.
 
-This renders a simplified and clean network showing only syntactic relationships relevant to the word "love". The central concept is highlighted, and its neighbors reveal its contextual framing.
+This renders a simplified and clean network showing only syntactic relationships relevant to the word 'failure'. The central concept is highlighted, and its neighbors reveal its contextual framing. Despite 'failure' being a negative word when considered in isolation, in the text is linked mostly with other positive words, i.e. its semantic frame is mostly negative. Notice the colour of the links: purple indicates contrastive associations between positive and negative words, links with neutral words inherit the colour of the other endpoint (e.g. red links bridge neutral and negative words).
+
+![Senza titolo](https://github.com/user-attachments/assets/3ad6758d-0a9d-4ccd-9b19-924041365e67)
+
+
+We can also check the specific emotions elicited by words in a given semantic frame using emotional flowers:
+
+```python
+sem_frame_failure = " ".join(fmnt_failure.vertices)
+# 🌸 Visualize the emotional profile
+emo.draw_formamentis_flower(sem_frame_failure, title="Emotional Flower: Failure as Growth")
+```
+
+![Senza titolo](https://github.com/user-attachments/assets/8478d012-4021-43c0-b25f-a6face30698f)
+
 
 ---
 
