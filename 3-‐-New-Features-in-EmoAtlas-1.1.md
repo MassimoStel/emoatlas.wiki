@@ -30,7 +30,7 @@ def plot_mindset_stream(
     figsize=(12, 8),
     title=" ",
     custom_font=10,
-    custom_x_offset=0
+    marginset=0.3
 ):
 ```
 
@@ -44,7 +44,7 @@ def plot_mindset_stream(
 * **figsize** (tuple): Size of the matplotlib figure.
 * **title** (str): Title of the visualization.
 * **custom\_font** (int): Base font size for node labels.
-* **custom\_x\_offset** (float): Horizontal offset for the start/end nodes.
+* **marginset** (float): Horizontal margins, both on the left and right sides, for avoiding that start/end nodes get clipped.
 
 These parameters allow for flexible visual customization depending on the analytical focus. 🎯 Adjusting `figsize` and font size improves clarity in dense networks.
 
