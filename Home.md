@@ -84,7 +84,7 @@ This prepares the environment for emotion extraction, network building, and visu
 
 ## 🌀 5. Example: Building and Visualizing a Textual Forma Mentis Network
 
-Below is a complete example using EmoAtlas on a quirky text snippet.
+Below is a complete example using EmoAtlas to build a textual forma mentis network:
 
 ```python
 from emoatlas import EmoScores
@@ -94,17 +94,16 @@ import emoatlas
 emo = EmoScores(language="english")
 
 # Define a quirky text
-text = "My unicorn giggles when it reads philosophy under moonlight."
+text = "Today we are going to talk about how the human brain works. The human brain is a fascinating and complex system, whose neuronal circuitry gives rise to cognition in ways that are only partially known and explored. We ignore many of its fascinating mechanisms."
 
 # Build the textual forma mentis network
 fmnt = emo.formamentis_network(text)
-
-# Draw the emotional flower
-emo.draw_formamentis_flower(text, title="Emotional Flower (Plutchik's Theory)")
 ```
 
-This example showcases how EmoAtlas turns creative language into structured emotional insight. The `draw_formamentis_flower` function automatically processes the text, computes emotion z-scores, and visualizes them using Plutchik’s flower model.
+![immagine](https://github.com/user-attachments/assets/e959ef4a-7abb-45bd-ad0f-72900efef616)
 
+
+This example showcases how EmoAtlas turns creative language into structured conceptual associations. 
 ---
 
 ## 📈 Optional: Upgrade spaCy or EmoAtlas
