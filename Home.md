@@ -104,6 +104,7 @@ fmnt = emo.formamentis_network(text)
 
 
 This example showcases how EmoAtlas turns creative language into structured conceptual associations. 
+
 ---
 
 ## 📈 Optional: Upgrade spaCy or EmoAtlas
