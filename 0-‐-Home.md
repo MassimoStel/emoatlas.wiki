@@ -48,6 +48,8 @@ python -m spacy download it_core_news_sm
 ```
 These models perform syntactic parsing and are key to building textual forma mentis networks. Once installed, the library will auto-detect the language when you initialize the `EmoScores` class. You only need to do this once unless you're switching between multiple languages frequently. Language models are critical for correct word parsing and dependency recognition.
 
+Remember that in Google Colab you should prepend ! to any shell command, e.g. !python -m spacy download en_core_web_sm could be correct in Google Colab.
+
 ---
 
 ## 📚 3. Download Stopwords and WordNet
