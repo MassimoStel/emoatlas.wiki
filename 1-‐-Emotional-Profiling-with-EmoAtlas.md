@@ -99,6 +99,15 @@ In EmoAtlas, the baseline is typically sampled 300 times from a reference lexico
 
 The computed z-scores measure how far each observed emotion deviates from what would be expected by chance, normalized by variability. This allows meaningful comparisons across different texts, independent of their length or structure.
 
+These pseudo z-scores can be obtained directly with the command:
+
+```python
+text="I can't believe how bad this day has been. I feel lost but still hopeful and vigilant."
+
+emo.zscores(text)
+
+```
+
 ---
 
 ## 🧾 References
