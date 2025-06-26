@@ -100,6 +100,7 @@ text = "Today we are going to talk about how the human brain works. The human br
 
 # Build the textual forma mentis network
 fmnt = emo.formamentis_network(text)
+emo.draw_formamentis(fmnt)
 ```
 
 ![immagine](https://github.com/user-attachments/assets/e959ef4a-7abb-45bd-ad0f-72900efef616)
